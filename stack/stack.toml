@@ -78,6 +78,7 @@ platforms = ["linux/amd64", "linux/arm64", "linux/s390x", "linux/ppc64le"]
     packages = """\
     base-files \
     ca-certificates \
+    libatomic1 \
     libc6 \
     libssl3 \
     netbase \
