@@ -130,6 +130,7 @@ func testMetadata(t *testing.T, context spec.G, it spec.S) {
 				ContainSubstring("Package: curl"),
 				ContainSubstring("Package: git"),
 				ContainSubstring("Package: jq"),
+				ContainSubstring("Package: libatomic1"),
 				ContainSubstring("Package: libgmp-dev"),
 				ContainSubstring("Package: libssl3"),
 				ContainSubstring("Package: libyaml-0-2"),
@@ -252,6 +253,22 @@ func testMetadata(t *testing.T, context spec.G, it spec.S) {
 			)))
 
 			Expect(image).To(HaveFile("/var/lib/dpkg/status.d/ca-certificates.md5sums"))
+
+			Expect(image).To(HaveFileWithContent("/var/lib/dpkg/status.d/libatomic1", SatisfyAll(
+				ContainSubstring("Package: libatomic1"),
+				MatchRegexp("Version: [0-9\\.\\-]+ubuntu[0-9\\.]+"),
+				SatisfyAny(
+					ContainSubstring("Architecture: amd64"),
+					ContainSubstring("Architecture: arm64"),
+					ContainSubstring("Architecture: s390x"),
+					ContainSubstring("Architecture: ppc64le")),
+			)))
+
+			Expect(image).To(HaveFileWithContent("/var/lib/dpkg/info/libatomic1.list", SatisfyAll(
+				ContainSubstring("/."),
+			)))
+
+			Expect(image).To(HaveFile("/var/lib/dpkg/status.d/libatomic1.md5sums"))
 
 			Expect(image).To(HaveFileWithContent("/var/lib/dpkg/status.d/libc6", SatisfyAll(
 				ContainSubstring("Package: libc6"),
